@@ -1,0 +1,47 @@
+// Version: 1.0.0
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type QuestionId__204821715 = QuestionId__77764146;
+type QuestionId__248447749 = QuestionId__77764146;
+type QuestionId__77764146 = Nat;
+type QuestionType__812920237 = {#LongAnswer; #MCQ; #ShortAnswer};
+type Question__290945081 =
+  {
+    chapter : Text;
+    correctAnswer : Text;
+    explanation : Text;
+    id : QuestionId__248447749;
+    marks : Nat;
+    options : ?[Text];
+    questionType : QuestionType__812920237;
+    text : Text
+  };
+type QuizResponse__334066082 =
+  {isCorrect : Bool; questionId : QuestionId__204821715; userAnswer : Text};
+type QuizResult__84614529 =
+  {
+    chapter : Text;
+    createdAt : Timestamp__787673400;
+    id : ResultId__417040378;
+    responses : [QuizResponse__334066082];
+    score : Nat;
+    total : Nat
+  };
+type ResultId__417040378 = ResultId__980923967;
+type ResultId__980923967 = Nat;
+type Timestamp__301639476 = Int;
+type Timestamp__787673400 = Timestamp__301639476;
+actor {
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Question__290945081]];
+      var elementIndex : Nat__490723111
+    };
+  stable results :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?QuizResult__84614529]];
+      var elementIndex : Nat__490723111
+    }
+};

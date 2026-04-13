@@ -1,0 +1,46 @@
+type Timestamp = int;
+type ResultId = nat;
+type QuizResult = 
+ record {
+   chapter: text;
+   createdAt: Timestamp;
+   id: ResultId;
+   responses: vec QuizResponse;
+   score: nat;
+   total: nat;
+ };
+type QuizResponse = 
+ record {
+   isCorrect: bool;
+   questionId: QuestionId;
+   userAnswer: text;
+ };
+type QuestionType = 
+ variant {
+   LongAnswer;
+   MCQ;
+   ShortAnswer;
+ };
+type QuestionId = nat;
+type Question = 
+ record {
+   chapter: text;
+   correctAnswer: text;
+   explanation: text;
+   id: QuestionId;
+   marks: nat;
+   options: opt vec text;
+   questionType: QuestionType;
+   "text": text;
+ };
+service : {
+  getQuestions: () -> (vec Question) query;
+  getQuestionsByChapter: (chapter: text) -> (vec Question) query;
+  getQuizResults: () -> (vec QuizResult) query;
+  saveQuizResult: (chapter: text, score: nat, total: nat, responses:
+   vec record {
+         nat;
+         text;
+         bool;
+       }) -> (nat);
+}
